@@ -1,0 +1,12 @@
+queue_rules:
+  - name: default
+    merge_conditions:
+      - "#approved-reviews-by>=1"
+
+pull_request_rules:
+  - name: merge when approved
+    conditions:
+      - "#approved-reviews-by>=1"
+    actions:
+      queue:
+        name: default
